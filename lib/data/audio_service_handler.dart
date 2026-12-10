@@ -11,9 +11,12 @@ class QuranAudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler 
     });
   }
   final AudioPlayer _player = AudioPlayer();
+  Stream<Duration> get positionStream => _player.positionStream;
+  Stream<Duration?> get durationStream => _player.durationStream;
+
   Future<void> setSurah({required String title, required Uri uri}) async {
     await _player.setAudioSource(AudioSource.uri(uri, tag: MediaItem(id: uri.toString(), title: title)));
-    mediaItem.add(MediaItem(id: uri.toString(), title: title));
+    mediaItem.add(MediaItem(id: uri.toString(), title: title, duration: _player.duration));
   }
   @override Future<void> play() => _player.play();
   @override Future<void> pause() => _player.pause();
