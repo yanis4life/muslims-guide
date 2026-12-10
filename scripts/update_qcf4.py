@@ -20,6 +20,9 @@ for destination in destinations:
     for font in range(1, 48):
         source = f"{prefix}fonts/QCF4_Hafs_{font:02d}_W.ttf"
         (destination / "fonts" / f"QCF4_Hafs_{font:02d}_W.ttf").write_bytes(archive.read(source))
+    if destination == destinations[0]:
+        qbsml_font = destinations[1] / "fonts" / "QCF4_QBSML.ttf"
+        (destination / "fonts" / "QCF4_QBSML.ttf").write_bytes(qbsml_font.read_bytes())
     for filename in ("index.json", "verses.json", "font-map.json"):
         (destination / filename).write_bytes(archive.read(f"{prefix}{filename}"))
 print(json.dumps({"pages": 604, "fonts": 47, "source": archive_url}, ensure_ascii=False))
