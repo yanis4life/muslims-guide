@@ -23,12 +23,12 @@ jobs:
           cache: true
       - name: تجهيز Gradle Wrapper
         run: |
-          flutter create --platforms=android --no-pub /tmp/gradle-wrapper-project
-          cp /tmp/gradle-wrapper-project/android/gradlew android/gradlew
-          cp /tmp/gradle-wrapper-project/android/gradlew.bat android/gradlew.bat
+          flutter create --platforms=android --no-pub /tmp/gradle_wrapper_project
+          cp /tmp/gradle_wrapper_project/android/gradlew android/gradlew
+          cp /tmp/gradle_wrapper_project/android/gradlew.bat android/gradlew.bat
           mkdir -p android/gradle/wrapper
-          cp /tmp/gradle-wrapper-project/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
-          cp /tmp/gradle-wrapper-project/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
+          cp /tmp/gradle_wrapper_project/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+          cp /tmp/gradle_wrapper_project/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
           chmod +x android/gradlew
       - name: تثبيت الحزم
         run: flutter pub get
