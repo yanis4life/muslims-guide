@@ -1,0 +1,189 @@
+name: dalil_al_muslim
+description: دليل المسلم - تطبيق إسلامي شامل باللغة العربية
+publish_to: "none"
+version: 1.0.0+1
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.24
+  just_audio: ^0.9.39
+  audio_service: ^0.18.13
+  dio: ^5.4.3+1
+  shared_preferences: ^2.2.3
+  intl: ^0.19.0
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  quran_qcf4:
+    path: packages/quran_qcf4
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  drift_dev: ^2.18.0
+  build_runner: ^2.4.9
+  flutter_lints: ^3.0.2
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/pages/
+    - assets/index.json
+    - assets/verses.json
+    - assets/verse-texts.json
+    - assets/font-map.json
+    - assets/fonts/
+    - assets/ui_fonts/
+  fonts:
+    - family: Amiri
+      fonts:
+        - asset: assets/ui_fonts/Amiri.ttf
+    - family: Cairo
+      fonts:
+        - asset: assets/ui_fonts/Cairo.ttf
+    - family: QCF4_QBSML
+      fonts:
+        - asset: assets/fonts/QCF4_QBSML.ttf
+    - family: QCF4_Hafs_01_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_01_W.ttf
+    - family: QCF4_Hafs_02_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_02_W.ttf
+    - family: QCF4_Hafs_03_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_03_W.ttf
+    - family: QCF4_Hafs_04_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_04_W.ttf
+    - family: QCF4_Hafs_05_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_05_W.ttf
+    - family: QCF4_Hafs_06_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_06_W.ttf
+    - family: QCF4_Hafs_07_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_07_W.ttf
+    - family: QCF4_Hafs_08_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_08_W.ttf
+    - family: QCF4_Hafs_09_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_09_W.ttf
+    - family: QCF4_Hafs_10_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_10_W.ttf
+    - family: QCF4_Hafs_11_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_11_W.ttf
+    - family: QCF4_Hafs_12_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_12_W.ttf
+    - family: QCF4_Hafs_13_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_13_W.ttf
+    - family: QCF4_Hafs_14_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_14_W.ttf
+    - family: QCF4_Hafs_15_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_15_W.ttf
+    - family: QCF4_Hafs_16_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_16_W.ttf
+    - family: QCF4_Hafs_17_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_17_W.ttf
+    - family: QCF4_Hafs_18_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_18_W.ttf
+    - family: QCF4_Hafs_19_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_19_W.ttf
+    - family: QCF4_Hafs_20_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_20_W.ttf
+    - family: QCF4_Hafs_21_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_21_W.ttf
+    - family: QCF4_Hafs_22_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_22_W.ttf
+    - family: QCF4_Hafs_23_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_23_W.ttf
+    - family: QCF4_Hafs_24_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_24_W.ttf
+    - family: QCF4_Hafs_25_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_25_W.ttf
+    - family: QCF4_Hafs_26_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_26_W.ttf
+    - family: QCF4_Hafs_27_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_27_W.ttf
+    - family: QCF4_Hafs_28_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_28_W.ttf
+    - family: QCF4_Hafs_29_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_29_W.ttf
+    - family: QCF4_Hafs_30_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_30_W.ttf
+    - family: QCF4_Hafs_31_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_31_W.ttf
+    - family: QCF4_Hafs_32_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_32_W.ttf
+    - family: QCF4_Hafs_33_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_33_W.ttf
+    - family: QCF4_Hafs_34_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_34_W.ttf
+    - family: QCF4_Hafs_35_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_35_W.ttf
+    - family: QCF4_Hafs_36_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_36_W.ttf
+    - family: QCF4_Hafs_37_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_37_W.ttf
+    - family: QCF4_Hafs_38_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_38_W.ttf
+    - family: QCF4_Hafs_39_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_39_W.ttf
+    - family: QCF4_Hafs_40_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_40_W.ttf
+    - family: QCF4_Hafs_41_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_41_W.ttf
+    - family: QCF4_Hafs_42_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_42_W.ttf
+    - family: QCF4_Hafs_43_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_43_W.ttf
+    - family: QCF4_Hafs_44_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_44_W.ttf
+    - family: QCF4_Hafs_45_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_45_W.ttf
+    - family: QCF4_Hafs_46_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_46_W.ttf
+    - family: QCF4_Hafs_47_W
+      fonts:
+        - asset: assets/fonts/QCF4_Hafs_47_W.ttf

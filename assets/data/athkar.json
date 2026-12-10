@@ -1,0 +1,8 @@
+{
+  "categories": [
+    {"id": "morning", "title": "أذكار الصباح", "items": [{"text": "أصبحنا وأصبح الملك لله", "count": 1, "virtue": "ذكر الصباح"}]},
+    {"id": "evening", "title": "أذكار المساء", "items": [{"text": "أمسينا وأمسى الملك لله", "count": 1, "virtue": "ذكر المساء"}]},
+    {"id": "sleep", "title": "أذكار النوم", "items": [{"text": "باسمك اللهم أموت وأحيا", "count": 1, "virtue": "من هدي النبي"}]},
+    {"id": "after_prayer", "title": "أذكار بعد الصلاة", "items": [{"text": "أستغفر الله", "count": 3, "virtue": "ذكر دبر الصلاة"}]}
+  ]
+}

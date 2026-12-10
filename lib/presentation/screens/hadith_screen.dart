@@ -1,0 +1,9 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/app_theme.dart';
+import '../../core/app_providers.dart';
+
+class HadithScreen extends StatefulWidget { const HadithScreen({super.key}); @override State<HadithScreen> createState() => _HadithScreenState(); }
+class _HadithScreenState extends State<HadithScreen> { List<dynamic> hadiths = []; bool loading = false; @override void initState() { super.initState(); load(); } Future<void> load() async { setState(() => loading = true); try { final container = ProviderScope.containerOf(context); hadiths = await container.read(hadithRepositoryProvider).listHadiths(); } catch (_) { hadiths = []; } if (mounted) setState(() => loading = false); }
+@override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('أحاديث الرسول'), actions: [IconButton(onPressed: load, icon: const Icon(Icons.sync))]), body: Directionality(textDirection: TextDirection.rtl, child: loading ? const Center(child: CircularProgressIndicator(color: AppColors.gold)) : hadiths.isEmpty ? const Center(child: Text('لا توجد أحاديث محفوظة بعد')) : ListView.separated(padding: const EdgeInsets.all(18), itemCount: hadiths.length, separatorBuilder: (_, __) => const SizedBox(height: 10), itemBuilder: (_, i) { final h = hadiths[i] as Map; return Card(child: ListTile(title: Text((h['title'] ?? h['hadeeth'] ?? '') as String, style: const TextStyle(fontFamily: 'Amiri', fontSize: 19)), subtitle: Text((h['grade'] ?? '') as String), onTap: () => showModalBottomSheet(context: context, showDragHandle: true, builder: (_) => Padding(padding: const EdgeInsets.all(22), child: Text((h['hadeeth'] ?? h['title'] ?? '') as String, style: const TextStyle(fontFamily: 'Amiri', fontSize: 22, height: 1.8))))); }))); }
+}

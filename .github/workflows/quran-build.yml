@@ -1,0 +1,43 @@
+name: بناء دليل المسلم
+on:
+  push:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: تنزيل أحدث أصول QCF4
+        run: python scripts/update_qcf4.py
+      - name: التحقق من أصول المصحف
+        run: python scripts/validate_quran_assets.py
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.x'
+          channel: stable
+          cache: true
+      - name: تجهيز Gradle Wrapper
+        run: |
+          flutter create --platforms=android --no-pub /tmp/gradle-wrapper-project
+          cp /tmp/gradle-wrapper-project/android/gradlew android/gradlew
+          cp /tmp/gradle-wrapper-project/android/gradlew.bat android/gradlew.bat
+          mkdir -p android/gradle/wrapper
+          cp /tmp/gradle-wrapper-project/android/gradle/wrapper/gradle-wrapper.jar android/gradle/wrapper/gradle-wrapper.jar
+          cp /tmp/gradle-wrapper-project/android/gradle/wrapper/gradle-wrapper.properties android/gradle/wrapper/gradle-wrapper.properties
+          chmod +x android/gradlew
+      - name: تثبيت الحزم
+        run: flutter pub get
+      - name: توليد ملفات Drift
+        run: dart run build_runner build --delete-conflicting-outputs
+      - name: بناء APK
+        run: flutter build apk --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: دليل-المسلم-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

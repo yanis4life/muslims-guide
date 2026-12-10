@@ -1,0 +1,20 @@
+{
+  "surahName": "الكوثر",
+  "surahNumber": 108,
+  "totalVerses": 3,
+  "totalWords": 9,
+  "verses": [
+    {
+      "verseNumber": 1,
+      "words": ["إِنَّآ", "أَعْطَيْنَـٰكَ", "ٱلْكَوْثَرَ"]
+    },
+    {
+      "verseNumber": 2,
+      "words": ["فَصَلِّ", "لِرَبِّكَ", "وَٱنْحَرْ"]
+    },
+    {
+      "verseNumber": 3,
+      "words": ["إِنَّ", "شَانِئَكَ", "هُوَ", "ٱلْأَبْتَرُ"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "reciters": [
+    {
+      "name": "مشاري العفاسي",
+      "base_url": "https://server8.mp3quran.net/afs/"
+    },
+    {
+      "name": "عبد الرحمن السديس",
+      "base_url": "https://server11.mp3quran.net/sds/"
+    },
+    {
+      "name": "سعود الشريم",
+      "base_url": "https://server7.mp3quran.net/shur/"
+    },
+    {
+      "name": "محمود خليل الحصري",
+      "base_url": "https://server13.mp3quran.net/husr/"
+    },
+    {
+      "name": "عبد الله عواد الجهني",
+      "base_url": "https://server11.mp3quran.net/jhn/"
+    }
+  ]
+}

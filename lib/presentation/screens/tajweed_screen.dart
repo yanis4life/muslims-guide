@@ -1,0 +1,5 @@
+import 'package:flutter/material.dart';
+import '../../core/app_theme.dart';
+import '../../data/seed_data.dart';
+
+class TajweedScreen extends StatelessWidget { const TajweedScreen({super.key}); @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('تعليم التجويد')), body: Directionality(textDirection: TextDirection.rtl, child: ListView(padding: const EdgeInsets.all(18), children: tajweedRules.map((rule) => Card(margin: const EdgeInsets.only(bottom: 10), child: ExpansionTile(title: Text(rule['title'] as String, style: const TextStyle(fontWeight: FontWeight.w800, color: AppColors.green)), childrenPadding: const EdgeInsets.fromLTRB(18, 0, 18, 18), children: [Text(rule['definition'] as String, style: const TextStyle(height: 1.7)), const SizedBox(height: 8), Text('الحروف: ${rule['letters']}', style: const TextStyle(color: AppColors.gold, fontWeight: FontWeight.w700)), const SizedBox(height: 8), Text('مثال: ${rule['example']}', style: const TextStyle(fontFamily: 'Amiri', fontSize: 22))]))).toList()))); }
